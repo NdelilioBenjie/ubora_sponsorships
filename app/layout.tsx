@@ -4,6 +4,7 @@ import { getNavFooter } from '@/lib/navfooter';
 import NavFooterScripts from '@/components/NavFooterScripts';
 import GivingModal from '@/components/GivingModal';
 import NewsletterEmbed from '@/components/NewsletterEmbed';
+import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google';
 
 export const metadata: Metadata = {
   title: 'Sponsor a Child | UBORA Tanzania Foundation',
@@ -26,7 +27,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <head>{nf.ok && nf.css ? <style id="wf-nav-css" dangerouslySetInnerHTML={{ __html: nf.css }} /> : null}</head>
+      <GoogleTagManager gtmId="GTM-WZF3H439" />
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-WZF3H439"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         {nf.ok ? (
           <div className="wf-scope" dangerouslySetInnerHTML={{ __html: nf.navHtml }} />
         ) : (
@@ -51,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NewsletterEmbed />
         <GivingModal />
       </body>
+      <GoogleAnalytics gaId="G-LPLHNQEJ9S" />
     </html>
   );
 }
