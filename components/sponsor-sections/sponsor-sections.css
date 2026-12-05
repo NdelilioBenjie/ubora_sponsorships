@@ -1,0 +1,891 @@
+/*
+ * UBORA sponsor sections — Figma "Main Sponsor Page", frames 1–7.
+ * Every class starts with "ubs-" so nothing here touches the rest of the app.
+ *
+ * Sizes are in em. Like uboratz.org (Osmo scaling system) the root font-size follows the
+ * viewport, so 1em = 16px at the design widths: 1440 (desktop), 834 (tablet), 550 and 390 (phone).
+ * At 1440px wide every value below matches the Figma frame 1:1 (Figma px ÷ 16).
+ */
+
+@font-face {
+  font-family: 'UBS Archivo';
+  src: url('/sponsor-sections/fonts/archivo-variable-latin.woff2') format('woff2-variations'),
+    url('/sponsor-sections/fonts/archivo-variable-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ubs {
+  --ubs-cream: #f4f0e4;
+  --ubs-black: #000;
+  --ubs-yellow: #fbd016;
+  --ubs-aqua: #237c7a;
+  --ubs-light-aqua: #9cc2bd;
+  --ubs-blue: #0054e8;
+  --ubs-green: #1eb53a;
+  --ubs-peach: #ffe4d5;
+  --ubs-orange: #ff8341;
+  --ubs-ease: cubic-bezier(0.625, 0.05, 0, 1);
+
+  --ubs-container: clamp(992px, 100vw, 1920px);
+  --ubs-ideal: 1440;
+  font-size: calc(var(--ubs-container) / (var(--ubs-ideal) / 16));
+
+  position: relative;
+  /* Always the full page width, even if it ends up inside a centred, padded box such as the
+     app's .wrap (max 1140px, 20px padding). --ubs-page-w is set by SponsorSections.tsx;
+     until it is set, nothing changes. */
+  width: var(--ubs-page-w, 100%);
+  margin-inline: calc((100% - var(--ubs-page-w, 100%)) / 2);
+  overflow-x: clip;
+  font-family: 'UBS Archivo', Archivo, Arial, sans-serif;
+  font-weight: 400;
+  font-variation-settings: 'wdth' 100;
+  line-height: 1.5;
+  color: var(--ubs-black);
+  background: var(--ubs-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media screen and (max-width: 991px) {
+  .ubs {
+    --ubs-container: clamp(768px, 100vw, 991px);
+    --ubs-ideal: 834;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ubs {
+    --ubs-container: clamp(480px, 100vw, 767px);
+    --ubs-ideal: 550;
+  }
+}
+@media screen and (max-width: 479px) {
+  .ubs {
+    --ubs-container: clamp(320px, 100vw, 479px);
+    --ubs-ideal: 390;
+  }
+}
+
+/* Resets use :where() so they never outrank the component classes below */
+:where(.ubs) *,
+:where(.ubs) *::before,
+:where(.ubs) *::after {
+  box-sizing: border-box;
+}
+:where(.ubs) :where(h2, h3, p, ul, li) {
+  margin: 0;
+}
+:where(.ubs) :where(ul) {
+  padding: 0;
+}
+:where(.ubs) :where(img) {
+  max-width: none;
+}
+:where(.ubs) :where(a) {
+  color: inherit;
+}
+
+/* Headline face: Archivo ExtraBold, width 115 */
+.ubs-h {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 115;
+}
+
+/* Background patterns (the UBORA pattern, recoloured to match Figma's screen-blend result) */
+.ubs-pattern-light {
+  background-color: var(--ubs-cream);
+  background-image: url('/sponsor-sections/pattern-light.svg');
+  background-size: max(119.875em, 100%) auto;
+  background-position: 50% 0;
+  background-repeat: repeat-y;
+}
+.ubs-dark {
+  position: relative;
+  z-index: 1;
+  color: var(--ubs-cream);
+  background-color: var(--ubs-black);
+  background-image: url('/sponsor-sections/pattern-dark.svg');
+  background-size: max(145.25em, 100%) auto;
+  background-position: 50% 0;
+  background-repeat: repeat-y;
+}
+.ubs-light {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Floating icons (positions come from the component) ---------- */
+.ubs-float {
+  position: absolute;
+  z-index: 3;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  pointer-events: none;
+}
+.ubs-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Pill button (uboratz.org .btn with the directional circle) ---------- */
+.ubs-btn {
+  --btn-bg: var(--ubs-yellow);
+  --btn-circle: var(--ubs-light-aqua);
+  --btn-text: #031819;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.295em 3.2377em;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ubs-btn[data-theme='white'] {
+  --btn-bg: #fff;
+  --btn-circle: var(--ubs-green);
+  --btn-text: #000;
+}
+.ubs-btn__bg,
+.ubs-btn__circle-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ubs-btn__bg {
+  background-color: var(--btn-bg);
+}
+.ubs-btn__circle-wrap {
+  overflow: hidden;
+}
+.ubs-btn__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 100%;
+  border-radius: 50%;
+  background-color: var(--btn-circle);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0) rotate(0.001deg);
+  transition: transform 0.7s var(--ubs-ease), background-color 0.4s var(--ubs-ease);
+}
+.ubs-btn__circle::before {
+  content: '';
+  display: block;
+  padding-top: 100%;
+}
+.ubs-btn:hover .ubs-btn__circle {
+  transform: translate(-50%, -50%) scale(1) rotate(0.001deg);
+}
+.ubs-btn__text {
+  position: relative;
+  font-size: 1.036em;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 115;
+  color: var(--btn-text);
+  white-space: nowrap;
+  transition: color 0.7s var(--ubs-ease);
+}
+.ubs-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   Frame 1 — Sponsor a Child. Launch a Leader.
+   ========================================================= */
+.ubs-leader {
+  position: relative;
+  z-index: 2;
+  padding: 7.5em 1.5em 14.6875em;
+  text-align: center;
+}
+.ubs-leader__head {
+  max-width: 56.0625em;
+  margin: 0 auto;
+}
+.ubs-leader__title {
+  font-size: 1.875em;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.ubs-leader__lead {
+  max-width: 47.833em;
+  margin: 0.889em auto 0;
+  font-size: 1.125em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  opacity: 0.6;
+}
+.ubs-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 12.754em);
+  gap: 1.5625em;
+  justify-content: center;
+  margin-top: 5em;
+  list-style: none;
+  text-align: left;
+}
+.ubs-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  padding: 1em 1.25em 1.05em;
+  border-radius: 0.833em;
+  overflow: hidden;
+  color: var(--ubs-cream);
+  background-color: var(--ubs-aqua);
+}
+.ubs-tile__label {
+  font-size: 1.25em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 115;
+}
+.ubs-tile--stat {
+  justify-content: space-between;
+  padding: 0.6375em 1.1175em 1.116em;
+  background-color: var(--ubs-blue);
+}
+.ubs-tile__big {
+  font-size: 2.6786em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 115;
+}
+.ubs-tile__small {
+  max-width: 11.714em;
+  font-size: 0.875em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 115;
+}
+
+/* =========================================================
+   Frame 2 — Each sponsored child enters a strategic journey…
+   ========================================================= */
+.ubs-journey {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1440 / 1085;
+  overflow: hidden;
+  color: var(--ubs-cream);
+  background-color: var(--ubs-black);
+}
+.ubs-journey__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ubs-journey__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* UBORA pattern over the dark icon band at the bottom of the photo (Figma: screen blend, 15%) */
+.ubs-journey__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20.1%;
+  background-image: url('/sponsor-sections/pattern-dark.svg');
+  background-size: max(145.25em, 100%) auto;
+  background-position: 50% 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.ubs-journey__content {
+  position: absolute;
+  z-index: 2;
+  left: 3.1875em;
+  top: 3.1875em;
+}
+.ubs-journey__shade {
+  position: absolute;
+  left: -11.25em;
+  top: -5.875em;
+  width: 53.25em;
+  height: 16.5625em;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(2.635em);
+  pointer-events: none;
+}
+.ubs-journey__title {
+  position: relative;
+  max-width: 25.083em;
+  font-size: 1.5em;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.ubs-journey__btn {
+  position: absolute;
+  z-index: 2;
+  right: 3.25em;
+  top: 69.95%;
+}
+
+/* =========================================================
+   Frames 3 + 4 — Mentor a Graduate / Go to Tanzania
+   ========================================================= */
+.ubs-split {
+  position: relative;
+  padding: 8.9375em 0 12.875em;
+}
+.ubs-split__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 83.75em;
+  margin: 0 auto;
+}
+.ubs-split__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 36.875em;
+}
+.ubs-split__title {
+  font-size: 2.8125em;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.ubs-split__body {
+  font-size: 1.11em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  opacity: 0.6;
+}
+.ubs-split__body p + p,
+.ubs-split__body p + ul {
+  margin-top: 1.5em;
+}
+.ubs-mentor .ubs-split__body p + ul {
+  margin-top: 0;
+}
+.ubs-split__body ul {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.ubs-split__media {
+  position: relative;
+  flex: none;
+  width: 41.25em;
+  aspect-ratio: 1;
+  border-radius: 1.5625em;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  /* keeps the rounded corners clean while the photo moves inside (Safari) */
+  isolation: isolate;
+}
+.ubs-split__media img {
+  position: absolute;
+  left: 0;
+  top: -5%;
+  display: block;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+}
+
+/* Frame 3 — text column is 593px tall and sits on the photo's bottom edge */
+.ubs-mentor .ubs-split__copy {
+  min-height: 37.09em;
+}
+.ubs-mentor .ubs-split__body {
+  margin-top: 3.05em;
+}
+.ubs-mentor .ubs-split__cta {
+  margin-top: auto;
+}
+.ubs-mentor .ubs-split__row {
+  width: 83.75em;
+}
+
+/* Frame 4 — 51px gaps between heading, copy and button */
+.ubs-trip .ubs-split__row {
+  width: 83.625em;
+}
+.ubs-trip .ubs-split__copy {
+  gap: 3.1875em;
+}
+.ubs-trip .ubs-split__title {
+  max-width: 10.333em;
+}
+
+/* =========================================================
+   Frame 5 — icon strip (5-5) and FAQ
+   ========================================================= */
+.ubs-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.8125em 0;
+}
+.ubs-marquee__inner {
+  position: relative;
+  width: 100%;
+}
+.ubs-marquee__scroll {
+  position: relative;
+  display: flex;
+  width: 100%;
+  will-change: transform;
+}
+.ubs-marquee__collection {
+  position: relative;
+  display: flex;
+  flex: none;
+  will-change: transform;
+}
+.ubs-marquee__item {
+  flex: none;
+  width: 5.5em;
+  margin: 0 0.40625em;
+}
+.ubs-marquee__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ubs-faq {
+  position: relative;
+  padding: 11.3125em 1.5em 5.3125em;
+  text-align: center;
+}
+.ubs-faq__title {
+  font-size: 1.875em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.ubs-faq__lead {
+  max-width: 31.833em;
+  margin: 1.111em auto 0;
+  font-size: 1.125em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  opacity: 0.6;
+}
+.ubs-faq__list {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375em;
+  width: 41.8333em;
+  max-width: 100%;
+  margin: 4.125em auto 0;
+  list-style: none;
+  text-align: left;
+}
+.ubs-faq__item {
+  border-radius: 1.5625em;
+  background-color: #fff;
+  transition: background-color 0.45s var(--ubs-ease);
+}
+.ubs-faq__item.is-open {
+  background-color: var(--ubs-peach);
+}
+.ubs-faq__heading {
+  font: inherit;
+}
+.ubs-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  margin: 0;
+  padding: 1.5625em;
+  border: 0;
+  border-radius: 1.5625em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding-bottom 0.5s var(--ubs-ease);
+}
+/* open: 15px between the question and the answer */
+.ubs-faq__item.is-open .ubs-faq__q {
+  padding-bottom: 0.9375em;
+}
+.ubs-faq__q:focus-visible {
+  outline: 2px solid var(--ubs-orange);
+  outline-offset: -2px;
+}
+.ubs-faq__q-text {
+  font-size: 0.958em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 115;
+}
+.ubs-faq__chev {
+  flex: none;
+  width: 1.271em;
+  height: 1.271em;
+  color: var(--ubs-orange);
+  transition: transform 0.5s var(--ubs-ease);
+}
+.ubs-faq__item.is-open .ubs-faq__chev {
+  transform: rotate(180deg);
+}
+.ubs-faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ubs-ease);
+}
+.ubs-faq__item.is-open .ubs-faq__panel {
+  grid-template-rows: 1fr;
+}
+.ubs-faq__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 1.5625em;
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+.ubs-faq__item.is-open .ubs-faq__panel-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.ubs-faq__a {
+  max-width: 44em;
+  padding-bottom: 2.1em;
+  font-size: 0.745em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 115;
+  opacity: 0.6;
+}
+.ubs-faq__a a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* =========================================================
+   Frame 6 — Through God's Love…
+   ========================================================= */
+.ubs-message {
+  position: relative;
+  padding: 6.9375em 1.5em 20.3125em;
+  text-align: center;
+}
+.ubs-message__text {
+  position: relative;
+  z-index: 4;
+  max-width: 29.9em;
+  margin: 0 auto;
+  font-size: 1.875em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   Frame 7 — JOIN US IN TANZANIA
+   ========================================================= */
+.ubs-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  min-height: 13.3125em;
+  padding: 0 3.25em 0 3.125em;
+  overflow: hidden;
+  color: #000;
+  background-color: var(--ubs-yellow);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ubs-cta__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ubs-green);
+  transform: translateY(101%);
+  transition: transform 0.7s var(--ubs-ease);
+}
+.ubs-cta__text {
+  position: relative;
+  font-size: 4.3744em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ubs-cta__word {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-10% -0.1em);
+}
+.ubs-cta__char {
+  display: inline-block;
+  text-shadow: 0 1.3em currentColor;
+  translate: 0 0 0;
+  transition: translate 0.6s calc(var(--i) * 0.015s) var(--ubs-ease);
+  will-change: translate;
+}
+.ubs-cta__arrow {
+  position: relative;
+  flex: none;
+  width: 7.5625em;
+  transition: transform 0.8s var(--ubs-ease);
+}
+.ubs-cta__arrow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ubs-cta:hover .ubs-cta__fill {
+    transform: translateY(0);
+  }
+  .ubs-cta:hover .ubs-cta__char {
+    translate: 0 -1.3em 0;
+    transition: translate 0.6s calc(var(--i) * 0.015s + 0.05s) var(--ubs-ease);
+  }
+  .ubs-cta:hover .ubs-cta__arrow {
+    transform: scale(1.157) rotate(360deg);
+  }
+}
+.ubs-cta:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -6px;
+}
+.ubs-cta:focus-visible .ubs-cta__fill {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Tablet + phone (≤ 991px): stacked layouts
+   1em ≈ 16px at 834 / 550 / 390 px wide
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .ubs-float {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+  }
+  .ubs-float[data-mobile='hide'] {
+    display: none;
+  }
+  .ubs-br {
+    display: none;
+  }
+
+  /* Frame 1 */
+  .ubs-leader {
+    padding: 5em 1.25em 6em;
+  }
+  .ubs-leader__title {
+    font-size: 1.625em;
+  }
+  .ubs-leader__lead {
+    font-size: 1em;
+  }
+  .ubs-tiles {
+    grid-template-columns: repeat(3, minmax(0, 12.754em));
+    gap: 1em;
+    margin-top: 3em;
+  }
+
+  /* Frame 2: copy on black, then the photo */
+  .ubs-journey {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    padding-top: 3.5em;
+  }
+  .ubs-journey__content {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding: 0 1.25em;
+  }
+  .ubs-journey__shade {
+    display: none;
+  }
+  .ubs-journey__title {
+    max-width: 28em;
+    font-size: 1.5em;
+  }
+  .ubs-journey__btn {
+    position: relative;
+    right: auto;
+    top: auto;
+    align-self: flex-start;
+    margin: 2em 1.25em 2.5em;
+  }
+  .ubs-journey__media {
+    position: relative;
+    inset: auto;
+    order: 3;
+    aspect-ratio: 4096 / 3048;
+  }
+
+  /* Frames 3 + 4: photo on top, copy below */
+  .ubs-split {
+    padding: 5em 1.25em;
+  }
+  .ubs-split__row,
+  .ubs-mentor .ubs-split__row,
+  .ubs-trip .ubs-split__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3em;
+    width: 100%;
+    max-width: 36em;
+  }
+  .ubs-split__media {
+    order: -1;
+    width: 100%;
+  }
+  .ubs-split__copy,
+  .ubs-mentor .ubs-split__copy {
+    width: 100%;
+    min-height: 0;
+  }
+  .ubs-split__title {
+    font-size: 2em;
+  }
+  .ubs-split__body {
+    font-size: 1em;
+  }
+  .ubs-mentor .ubs-split__body {
+    margin-top: 1.5em;
+  }
+  .ubs-mentor .ubs-split__cta {
+    margin-top: 2.5em;
+  }
+  .ubs-trip .ubs-split__copy {
+    gap: 1.5em;
+  }
+  .ubs-trip .ubs-split__cta {
+    margin-top: 1em;
+  }
+
+  /* Frame 5 */
+  .ubs-marquee__item {
+    width: 4em;
+    margin: 0 0.3em;
+  }
+  .ubs-faq {
+    padding: 5em 1.25em 4em;
+  }
+  .ubs-faq__title {
+    font-size: 1.625em;
+  }
+  .ubs-faq__lead {
+    font-size: 1em;
+  }
+  .ubs-faq__list {
+    margin-top: 2.5em;
+  }
+  .ubs-faq__q {
+    padding: 1.25em 1.25em;
+  }
+  .ubs-faq__q-text {
+    font-size: 1em;
+  }
+  .ubs-faq__panel-inner {
+    padding: 0 1.25em;
+  }
+  .ubs-faq__item.is-open .ubs-faq__q {
+    padding-bottom: 0.75em;
+  }
+  .ubs-faq__a {
+    max-width: none;
+    padding-bottom: 1.5em;
+    font-size: 0.875em;
+  }
+
+  /* Frame 6 */
+  .ubs-message {
+    padding: 5em 1.25em 11em;
+  }
+  .ubs-message__text {
+    font-size: 1.5em;
+  }
+
+  /* Frame 7 */
+  .ubs-cta {
+    min-height: 9em;
+    padding: 2em 1.25em;
+    gap: 1.25em;
+  }
+  .ubs-cta__text {
+    font-size: 2.6em;
+  }
+  .ubs-cta__arrow {
+    width: 5em;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ubs-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75em;
+  }
+  .ubs-tile {
+    padding: 0.875em 1em 1em;
+  }
+  .ubs-tile__label {
+    font-size: 1.0625em;
+  }
+  .ubs-tile--stat {
+    padding: 0.5em 1em 1em;
+  }
+  .ubs-tile__big {
+    font-size: 2.25em;
+  }
+  .ubs-tile__small {
+    font-size: 0.8125em;
+  }
+  .ubs-journey__title {
+    font-size: 1.375em;
+  }
+  .ubs-split__title {
+    font-size: 1.75em;
+  }
+  .ubs-cta__text {
+    font-size: 1.75em;
+  }
+  .ubs-cta__arrow {
+    width: 3.75em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ubs *,
+  .ubs *::before,
+  .ubs *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

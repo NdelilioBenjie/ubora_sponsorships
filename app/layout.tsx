@@ -5,6 +5,7 @@ import NavFooterScripts from '@/components/NavFooterScripts';
 import GivingModal from '@/components/GivingModal';
 import NewsletterEmbed from '@/components/NewsletterEmbed';
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google';
+import SmoothScroll from '@/components/sponsor-sections/SmoothScroll';
 
 export const metadata: Metadata = {
   title: 'Sponsor a Child | UBORA Tanzania Foundation',
@@ -37,6 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <SmoothScroll />
         {nf.ok ? (
           <div className="wf-scope" dangerouslySetInnerHTML={{ __html: nf.navHtml }} />
         ) : (
