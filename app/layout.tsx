@@ -10,7 +10,7 @@ import SmoothScroll from '@/components/sponsor-sections/SmoothScroll';
 export const metadata: Metadata = {
   title: 'Sponsor a Child | UBORA Tanzania Foundation',
   description:
-    'Through child sponsorship, you share the hope of the gospel with a child in need. Browse children waiting for a sponsor.',
+    'Through student sponsorship, you share the hope of the gospel with a child in need. Browse children waiting for a sponsor.',
   icons: {
     icon: [
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },

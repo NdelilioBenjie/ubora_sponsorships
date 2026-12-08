@@ -12,11 +12,11 @@ export function SponsorFaq() {
   return (
     <section className="ubs-faq" aria-labelledby={`${baseId}-title`}>
       <h2 id={`${baseId}-title`} className="ubs-h ubs-faq__title" data-gradient-wave-text="">
-        Child Sponsorship FAQs
+        Student Sponsorship FAQs
       </h2>
       <p className="ubs-faq__lead" data-ubs-reveal="">
         Have questions about what it means to sponsor a child? Here are answers to some of the most frequently asked
-        questions about child sponsorship.
+        questions about student sponsorship.
       </p>
 
       <ul className="ubs-faq__list">

@@ -39,7 +39,7 @@ export function LaunchALeader() {
         <li className="ubs-tile ubs-tile--stat" data-ubs-reveal="">
           <p className="ubs-tile__big">100%</p>
           <p className="ubs-tile__small">
-            of your sponsorship goes directly to supporting your child and the UBORA Leadership Pipeline.
+            of your sponsorship goes directly to supporting your child and the UBORA Leadership Pathway.
           </p>
         </li>
       </ul>

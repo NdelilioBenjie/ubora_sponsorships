@@ -26,7 +26,7 @@ export function GoToTanzania() {
           >
             Go to Tanzania.
             <br />
-            See the Pipeline in Action.
+            See the Pathway in Action.
           </h2>
           <div className="ubs-split__body" data-ubs-reveal="">
             <p>
@@ -35,7 +35,7 @@ export function GoToTanzania() {
             </p>
             <p>
               Join us in Karansi, Tanzania, with Mt. Kilimanjaro often visible in the distance. Serve alongside our team
-              in one or more of the segments of the UBORA Leadership pipeline. Whether you’re teaching, praying,
+              in one or more of the segments of the UBORA Leadership pathway. Whether you’re teaching, praying,
               building, mentoring, or caring — you’ll be the hands and feet of Jesus to our brothers and sisters in
               Tanzania. Safe, well-planned trips are available throughout the year. You can even meet your sponsored
               child or mentee in person!
